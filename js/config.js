@@ -75,23 +75,44 @@ const PLAYER_STYLE = [
 //   spread      random aim error per shot (radians)
 const ENEMY_TYPES = {
   B: { name: 'Brown',  body: '#a5703c', speed: 0,   turn: 3.0, turretTurn: 1.1, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 1, cooldown: 2.4,  burst: 1, aim: 'lazy',   mines: 0, mineRate: 0,    dodge: 0,    aggro: 0,    reaction: 0.55, spread: 0.08 },
-  A: { name: 'Grey',   body: '#8e918c', speed: 42,  turn: 3.0, turretTurn: 1.8, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 1, cooldown: 1.8,  burst: 1, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.15, aggro: 0.35, reaction: 0.4, spread: 0.06 },
-  T: { name: 'Teal',   body: '#2e9a8c', speed: 42,  turn: 3.0, turretTurn: 2.4, bulletSpeed: SPEED_ROCKET,      bounces: 0, maxBullets: 1, cooldown: 2.0,  burst: 1, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.3,  aggro: 0.3,  reaction: 0.3, spread: 0.04 },
-  Y: { name: 'Yellow', body: '#e6bd2f', speed: 78,  turn: 3.4, turretTurn: 2.0, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 1, cooldown: 1.8,  burst: 1, aim: 'direct', mines: 4, mineRate: 0.35, dodge: 0.5,  aggro: 0.25, reaction: 0.35, spread: 0.06 },
-  R: { name: 'Pink',   body: '#e0659b', speed: 48,  turn: 3.0, turretTurn: 2.4, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 3, cooldown: 1.5,  burst: 3, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.3,  aggro: 0.5,  reaction: 0.3, spread: 0.09, burstGap: 0.16 },
+  A: { name: 'Grey',   body: '#8e918c', speed: 70,  turn: 3.0, turretTurn: 1.8, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 1, cooldown: 1.8,  burst: 1, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.15, aggro: 0.35, reaction: 0.4, spread: 0.06 },
+  T: { name: 'Teal',   body: '#2e9a8c', speed: 58,  turn: 3.0, turretTurn: 2.4, bulletSpeed: SPEED_ROCKET,      bounces: 0, maxBullets: 1, cooldown: 2.0,  burst: 1, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.3,  aggro: 0.3,  reaction: 0.3, spread: 0.04 },
+  Y: { name: 'Yellow', body: '#e6bd2f', speed: 105, turn: 3.4, turretTurn: 2.0, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 1, cooldown: 1.8,  burst: 1, aim: 'direct', mines: 4, mineRate: 0.35, dodge: 0.5,  aggro: 0.25, reaction: 0.35, spread: 0.06 },
+  R: { name: 'Pink',   body: '#e0659b', speed: 70,  turn: 3.0, turretTurn: 2.4, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 3, cooldown: 1.5,  burst: 3, aim: 'direct', mines: 0, mineRate: 0,    dodge: 0.3,  aggro: 0.5,  reaction: 0.3, spread: 0.09, burstGap: 0.16 },
   G: { name: 'Green',  body: '#55b03a', speed: 0,   turn: 3.0, turretTurn: 2.2, bulletSpeed: SPEED_ROCKET,      bounces: 2, maxBullets: 2, cooldown: 2.0,  burst: 1, aim: 'smart',  mines: 0, mineRate: 0,    dodge: 0,    aggro: 0,    reaction: 0.45, spread: 0.03 },
-  P: { name: 'Purple', body: '#8b4fc6', speed: 92,  turn: 3.8, turretTurn: 2.8, bulletSpeed: SPEED_NORMAL + 15, bounces: 1, maxBullets: 5, cooldown: 0.55, burst: 1, aim: 'smart',  mines: 2, mineRate: 0.2,  dodge: 0.7,  aggro: 0.6,  reaction: 0.2, spread: 0.045 },
-  W: { name: 'White',  body: '#ecebe6', speed: 78,  turn: 3.6, turretTurn: 2.6, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 5, cooldown: 0.7,  burst: 1, aim: 'smart',  mines: 2, mineRate: 0.2,  dodge: 0.6,  aggro: 0.45, reaction: 0.25, spread: 0.045, invisible: true },
-  K: { name: 'Black',  body: '#2c2c31', speed: 120, turn: 4.4, turretTurn: 3.4, bulletSpeed: SPEED_ROCKET + 30, bounces: 0, maxBullets: 2, cooldown: 0.7,  burst: 1, aim: 'smart',  mines: 2, mineRate: 0.25, dodge: 0.9,  aggro: 0.7,  reaction: 0.15, spread: 0.035 },
+  P: { name: 'Purple', body: '#8b4fc6', speed: 105, turn: 3.8, turretTurn: 2.8, bulletSpeed: SPEED_NORMAL + 15, bounces: 1, maxBullets: 5, cooldown: 0.55, burst: 1, aim: 'smart',  mines: 2, mineRate: 0.2,  dodge: 0.7,  aggro: 0.6,  reaction: 0.2, spread: 0.045 },
+  W: { name: 'White',  body: '#ecebe6', speed: 70,  turn: 3.6, turretTurn: 2.6, bulletSpeed: SPEED_NORMAL,      bounces: 1, maxBullets: 5, cooldown: 0.7,  burst: 1, aim: 'smart',  mines: 2, mineRate: 0.2,  dodge: 0.6,  aggro: 0.45, reaction: 0.25, spread: 0.045, invisible: true },
+  K: { name: 'Black',  body: '#2c2c31', speed: 140, turn: 4.4, turretTurn: 3.4, bulletSpeed: SPEED_ROCKET + 30, bounces: 0, maxBullets: 2, cooldown: 0.7,  burst: 1, aim: 'smart',  mines: 2, mineRate: 0.25, dodge: 0.9,  aggro: 0.7,  reaction: 0.15, spread: 0.035 },
 };
+
+// ---- Wii-style AI aiming (values from TanksRebirth AIManager, 60 ticks/s) --
+// Matches the source parameters: turretTurn = TurretSpeed * 60 rad/s,
+// retargetTicks = TurretMovementTimer, error = AimOffset half-angle,
+// shotMinTicks..shotMaxTicks = RandomTimerMinShoot..RandomTimerMaxShoot.
+// Green and Black are kept here so their hit rate can be tuned.
+const WII_AI = {
+  B: { turretTurn: 0.6, retargetTicks: 60, error: 170 * Math.PI / 180, shotMinTicks: 30, shotMaxTicks: 45 },
+  A: { turretTurn: 0.6, retargetTicks: 45, error: 40 * Math.PI / 180,  shotMinTicks: 30, shotMaxTicks: 45 },
+  T: { turretTurn: 3.0, retargetTicks: 8,  error: 0,                 shotMinTicks: 5,  shotMaxTicks: 10 },
+  Y: { turretTurn: 1.2, retargetTicks: 30, error: 40 * Math.PI / 180,  shotMinTicks: 30, shotMaxTicks: 45 },
+  R: { turretTurn: 1.2, retargetTicks: 20, error: 40 * Math.PI / 180,  shotMinTicks: 5,  shotMaxTicks: 10 },
+  P: { turretTurn: 1.8, retargetTicks: 20, error: 40 * Math.PI / 180,  shotMinTicks: 5,  shotMaxTicks: 10 },
+  G: { turretTurn: 1.2, retargetTicks: 30, error: 80 * Math.PI / 180,  shotMinTicks: 5,  shotMaxTicks: 10 },
+  W: { turretTurn: 1.8, retargetTicks: 30, error: 40 * Math.PI / 180,  shotMinTicks: 5,  shotMaxTicks: 10 },
+  K: { turretTurn: 1.8, retargetTicks: 20, error: 5 * Math.PI / 180,   shotMinTicks: 5,  shotMaxTicks: 10 },
+};
+// Firing checks a 20 degree half-angle cone around every segment of the shot
+// path. The self cone is checked only after the first bounce.
+const WII_SHOT_CONE = 20 * Math.PI / 180;
+const WII_SELF_CONE = 5 * Math.PI / 180;
 
 // ---- Controls -------------------------------------------------------------
 const KEYMAP = [
   { up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['KeyD'],
     fire: ['Space'], mine: ['KeyE', 'KeyQ'], turretCCW: ['KeyZ'], turretCW: ['KeyX'] },
   { up: ['ArrowUp'], down: ['ArrowDown'], left: ['ArrowLeft'], right: ['ArrowRight'],
-    fire: ['Digit0', 'Numpad0'], mine: ['NumpadDecimal', 'NumpadEnter', 'Enter', 'ControlRight', 'Period'],
-    turretCCW: ['Comma'], turretCW: ['Slash'] },
+    fire: ['Digit0', 'Numpad0'], mine: ['NumpadDecimal', 'NumpadEnter', 'Enter', 'ControlRight'],
+    turretCCW: ['Comma'], turretCW: ['Period'] },
 ];
 // 1-player mode: drive with WASD (or arrows), aim with the mouse, left click shoots.
 const KEYMAP_MOUSE = {
@@ -102,8 +123,8 @@ const KEYMAP_MOUSE = {
 const GAME_KEYS = new Set([].concat(...KEYMAP.map(m => [].concat(...Object.values(m)))));
 
 const DEFAULT_OPTIONS = {
-  friendlyFire: true, aimLine: true, steering: 'tank', music: true, sound: true, touchControls: 'auto',
-  turretAim: true, handling: 'rebirth',
+  friendlyFire: true, aimLine: false, steering: 'tank', music: true, sound: true, touchControls: 'auto',
+  turretAim: true, handling: 'rebirth', difficulty: 'wii', // 'wii' = Wii-style AI, 'sharp' = old smart AI
 };
 
 const FONT = '"Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif';
